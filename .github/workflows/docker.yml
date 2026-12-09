@@ -29,3 +29,18 @@ jobs:
           tags: ${{ steps.name.outputs.image }}:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          load: true
+
+      - name: Smoke test (API, worker, UI)
+        run: |
+          img=${{ steps.name.outputs.image }}:latest
+          docker run -d --name cf -p 8000:8000 "$img"
+          for i in $(seq 90); do
+            curl -fs localhost:8000/api/system | jq -e '.redis and .worker and (.ffmpeg | length > 0)' >/dev/null && break
+            sleep 2
+          done
+          curl -fsS localhost:8000/api/system | jq '{ffmpeg, redis, worker, encoders}'
+          curl -fsS localhost:8000/api/system | jq -e '.redis and .worker' >/dev/null
+          curl -fsS localhost:8000/ | grep -q 'id="root"'
+      - if: failure()
+        run: docker logs cf || true
