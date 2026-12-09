@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+  --color-ink-950: #08090c;
+  --color-ink-900: #0c0e13;
+  --color-ink-850: #101319;
+  --color-ink-800: #141821;
+  --color-ink-700: #1b202b;
+  --color-ink-600: #252b38;
+  --color-ink-500: #343b4b;
+
+  --color-neon: #3dff9a;
+  --color-neon-soft: #2ad883;
+  --color-violet: #a259ff;
+  --color-violet-soft: #8b5cf6;
+
+  --shadow-glow: 0 0 0 1px rgb(61 255 154 / 0.35), 0 8px 40px -8px rgb(61 255 154 / 0.35);
+  --shadow-glow-violet: 0 0 0 1px rgb(162 89 255 / 0.4), 0 8px 40px -8px rgb(162 89 255 / 0.45);
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-ink-950 text-zinc-200 font-sans antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgb(162 89 255 / 0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgb(61 255 154 / 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-white; }
+  ::selection { background: rgb(61 255 154 / 0.3); }
+  * { scrollbar-width: thin; scrollbar-color: #2a3040 transparent; }
+  input[type="range"] { accent-color: var(--color-neon); }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-850/80 backdrop-blur-sm;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:border-white/[0.12] hover:bg-ink-800/80;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon via-emerald-300 to-violet;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/[0.08] bg-ink-900 px-3.5 py-2.5 text-sm text-white
+      placeholder:text-zinc-600 outline-none transition focus:border-neon/60 focus:ring-2 focus:ring-neon/15;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5
+      text-[11px] font-medium text-zinc-300;
+  }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.18), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.stripes {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.12) 0 8px, transparent 8px 16px);
+  background-size: 22.6px 22.6px;
+  animation: stripes 0.8s linear infinite;
+}
+@keyframes stripes { to { background-position: 22.6px 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer, .stripes { animation: none; }
+}
