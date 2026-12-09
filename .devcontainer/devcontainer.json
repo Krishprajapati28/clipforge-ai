@@ -1,0 +1,10 @@
+{
+  "name": "ClipForge AI",
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+  "overrideCommand": false,
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "ClipForge AI", "onAutoForward": "openBrowser" }
+  },
+  "hostRequirements": { "cpus": 4, "storage": "32gb" }
+}

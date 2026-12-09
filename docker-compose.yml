@@ -1,0 +1,12 @@
+# docker compose up   →   http://localhost:8000
+services:
+  clipforge:
+    build: .
+    image: clipforge
+    ports:
+      - "8000:8000"
+    volumes:
+      - clipforge-data:/data
+    restart: unless-stopped
+volumes:
+  clipforge-data:

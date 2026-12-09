@@ -19,6 +19,33 @@ multiple shorter clips, and keeps the original quality.
 
 ## Quick start
 
+### Run it in the cloud, straight from GitHub (nothing installed locally)
+
+1. On the repository page click **Code → Codespaces → Create codespace on main**.
+2. Wait for the container to build (a few minutes the first time). FFmpeg, Redis, Python and the built UI are all inside it.
+3. The app starts automatically on port 8000 and opens in a browser tab (or use the **Ports** tab → port 8000).
+
+Uploads and clips live inside the codespace. Download the clips you want before deleting it.
+GitHub's free tier includes 120 core-hours and 15 GB of Codespaces storage per month.
+
+### Run it on any machine with Docker (no Python venv, no Node)
+
+```bash
+git clone https://github.com/Krishprajapati28/clipforge-ai.git
+cd clipforge-ai
+docker compose up --build        # → http://localhost:8000
+```
+
+Or use the prebuilt image that GitHub Actions publishes on every push:
+
+```bash
+docker run -p 8000:8000 -v clipforge-data:/data ghcr.io/krishprajapati28/clipforge-ai:latest
+```
+
+Your videos and clips are kept in the `clipforge-data` Docker volume.
+
+### Run it natively (for development)
+
 Requirements: Python 3.10+, Node 18+, FFmpeg, Redis.
 
 ```bash
